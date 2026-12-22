@@ -38,6 +38,10 @@ nav a:hover, nav a.active { color: var(--accent); }
 .header h1 { font-size: 3rem; font-weight: 600; letter-spacing: -1px; }
 .header p { color: var(--text-muted); margin-top: 0.5rem; }
 
+a {
+    text-decoration: none;
+}
+
 #home .header {
     position: relative;
     padding: 3rem 2rem;

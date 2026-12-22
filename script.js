@@ -23,17 +23,17 @@ const DATA_SOURCES = {
 // Runtime stores — populated at boot via fetch
 let WRITEUPS  = [];
 let MALWARE   = [];
-let APIENGINE   = [];
+let APIENGINE = [];
 let DETECTION = [];
 
 // ─── Section Registry ─────────────────────────────────────────────────────────
 // To add a new section: add an entry here with its store getter and nav label.
 
 const SECTIONS = {
-    writeups:  { store: () => WRITEUPS,   label: 'Writeups',       grid: 'writeups-grid'  },
-    malware:   { store: () => MALWARE,    label: 'Malware Dev',    grid: 'malware-grid'   },
-    malware:   { store: () => APIENGINE,    label: 'API Search Engine',    grid: 'malware-grid'   },
-    detection: { store: () => DETECTION,  label: 'Detection Eng',  grid: 'detection-grid' },
+    writeups:  { store: () => WRITEUPS,   label: 'Writeups',           grid: 'writeups-grid'  },
+    malware:   { store: () => MALWARE,    label: 'Malware Dev',        grid: 'malware-grid'   },
+    APIEngine: { store: () => APIENGINE,  label: 'API Search Engine',  grid: 'APIEngine-grid' },
+    detection: { store: () => DETECTION,  label: 'Detection Eng',      grid: 'detection-grid' },
 };
 
 // ─── Giscus Config ───────────────────────────────────────────────────────────
@@ -168,6 +168,7 @@ function truncate(text, wordLimit) {
 
 function renderGrid(entries, gridId, section) {
     const grid = document.getElementById(gridId);
+    if (!grid) return;
     grid.innerHTML = entries.map((e, i) => `
         <div class="card" onclick="openPost('${section}', ${i})">
             ${buildMeta(e)}
@@ -274,8 +275,9 @@ function showView(viewId) {
 
 async function boot() {
     try {
+        const entries = Object.entries(DATA_SOURCES);
         const results = await Promise.all(
-            Object.values(DATA_SOURCES).map(url =>
+            entries.map(([, url]) =>
                 fetch(url).then(r => {
                     if (!r.ok) throw new Error(`Failed to fetch ${url} (${r.status})`);
                     return r.json();
@@ -283,7 +285,15 @@ async function boot() {
             )
         );
 
-        [WRITEUPS, MALWARE, APIENGINE, DETECTION] = results;
+        // Map results back to their source key by name, not by array position —
+        // this keeps things correct even if DATA_SOURCES keys get reordered.
+        const dataByKey = {};
+        entries.forEach(([key], i) => { dataByKey[key] = results[i]; });
+
+        WRITEUPS  = dataByKey.writeups;
+        MALWARE   = dataByKey.malware;
+        DETECTION = dataByKey.detection;
+        APIENGINE = dataByKey.APIEngine;
 
         Object.entries(SECTIONS).forEach(([key, sec]) => {
             renderGrid(sec.store(), sec.grid, key);
@@ -293,7 +303,7 @@ async function boot() {
         handleHash();
     } catch (err) {
         console.error('[boot] Failed to load site data:', err);
-        document.querySelectorAll('.grid').forEach(g => {
+        document.querySelectorAll('.card-grid').forEach(g => {
             g.innerHTML = '<p style="color:var(--text-muted)">Failed to load content. Check the browser console.</p>';
         });
     }

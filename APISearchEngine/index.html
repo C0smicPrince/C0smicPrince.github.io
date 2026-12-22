@@ -1,1 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>snippet_vault</title>
+<meta name="description" content="A searchable vault of code snippets and API definitions — process spawning, memory allocation, networking, crypto and more.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%233b7cf4%22>&gt;_</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/night-owl.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+<div class="app">
+
+  <header class="titlebar">
+    <div class="titlebar-left">
+      <span class="dot dot-red"></span>
+      <span class="dot dot-amber"></span>
+      <span class="dot dot-green"></span>
+      <span class="titlebar-path">root@snippet-vault:~$</span>
+    </div>
+    <div class="titlebar-right">
+      <span id="clock" class="titlebar-clock">00:00:00</span>
+    </div>
+  </header>
+
+  <div class="boot" id="boot">
+    <pre id="boot-text"></pre>
+  </div>
+
+  <main class="layout" id="layout" hidden>
+
+    <aside class="sidebar">
+      <div class="sidebar-label">// categories</div>
+      <nav id="category-list" class="category-list"></nav>
+
+      <div class="sidebar-label sidebar-label--spaced">// stats</div>
+      <div class="stats">
+        <div class="stats-row"><span>entries</span><span id="stat-total">0</span></div>
+        <div class="stats-row"><span>shown</span><span id="stat-shown">0</span></div>
+      </div>
+    </aside>
+
+    <section class="content">
+
+      <div class="searchbar">
+        <span class="prompt-glyph">&gt;</span>
+        <input
+          id="search-input"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="search_ e.g. &quot;virtualallocex&quot;, &quot;spawn process&quot;, &quot;sha256&quot;..."
+        />
+        <span class="cursor-blink" aria-hidden="true">&#9608;</span>
+      </div>
+
+      <div class="results-meta" id="results-meta"></div>
+
+      <div id="results" class="results"></div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <pre>$ grep -r "<span id="empty-query"></span>" ./vault
+grep: no matches found
+suggestion: broaden your search or clear filters</pre>
+      </div>
+
+    </section>
+  </main>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/cpp.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

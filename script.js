@@ -16,8 +16,7 @@ marked.setOptions({
 const DATA_SOURCES = {
     writeups:  'data/writeups.json',
     malware:   'data/malware.json',
-    detection: 'data/detection.json',
-    APIEngine: 'data/APIEngine.data'
+    detection: 'data/detection.json'
 };
 
 // Runtime stores — populated at boot via fetch

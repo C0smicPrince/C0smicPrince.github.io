@@ -22,7 +22,6 @@ const DATA_SOURCES = {
 // Runtime stores — populated at boot via fetch
 let WRITEUPS  = [];
 let MALWARE   = [];
-let APIENGINE = [];
 let DETECTION = [];
 
 // ─── Section Registry ─────────────────────────────────────────────────────────
@@ -31,7 +30,6 @@ let DETECTION = [];
 const SECTIONS = {
     writeups:  { store: () => WRITEUPS,   label: 'Writeups',           grid: 'writeups-grid'  },
     malware:   { store: () => MALWARE,    label: 'Malware Dev',        grid: 'malware-grid'   },
-    APIEngine: { store: () => APIENGINE,  label: 'API Search Engine',  grid: 'APIEngine-grid' },
     detection: { store: () => DETECTION,  label: 'Detection Eng',      grid: 'detection-grid' },
 };
 
@@ -292,7 +290,6 @@ async function boot() {
         WRITEUPS  = dataByKey.writeups;
         MALWARE   = dataByKey.malware;
         DETECTION = dataByKey.detection;
-        APIENGINE = dataByKey.APIEngine;
 
         Object.entries(SECTIONS).forEach(([key, sec]) => {
             renderGrid(sec.store(), sec.grid, key);
